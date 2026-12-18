@@ -22,7 +22,7 @@ jobs:
   hex-publish:
     needs: release-please
     if: ${{ needs.release-please.outputs.release_created == 'true' }}
-    uses: georgeguimaraes/workflows/.github/workflows/on-release-published.yml@0cf4cbbab4b1dbaa2bf29009b60bb94c73ae0bce # v2.0.1
+    uses: georgeguimaraes/workflows/.github/workflows/on-release-published.yml@9a8f2cbe9c1e3b8872dbbafc1e2e5d2fc3b25c7a # v2.0.2
     permissions:
       contents: read
       id-token: write
