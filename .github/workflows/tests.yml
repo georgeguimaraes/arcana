@@ -13,6 +13,11 @@ on:
 permissions:
   contents: read
 
+# GCC cannot compile the XLA 0.11 future.h header.
+env:
+  CC: clang
+  CXX: clang++
+
 jobs:
   test:
     runs-on: ubuntu-latest

@@ -47,12 +47,11 @@ Visit `http://localhost:4000/arcana` to access the dashboard (redirects to Docum
 
 ### 3. Optional: Markdown rendering for answers
 
-Add `mdex` to your `mix.exs` if you want the **Ask** page to render
-LLM answers as Markdown (paragraphs, bullet lists, bold, inline code,
-etc.) instead of plain text:
+Add both dependencies to `mix.exs` to render Markdown on the **Ask** page.
 
 ```elixir
-{:mdex, "~> 0.12"}
+{:mdex, ">= 0.12.0 and < 0.15.0"},
+{:mdex_native, "~> 0.3.4"}
 ```
 
 [MDEx](https://github.com/leandrocp/mdex) is a fast CommonMark + GitHub
