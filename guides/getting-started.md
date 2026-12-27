@@ -221,7 +221,7 @@ true
 
 ```elixir
 # mix.exs
-{:undoc, github: "eduardperreca/undoc"}
+{:undoc, "~> 0.2"}
 
 # config/config.exs
 config :arcana,
