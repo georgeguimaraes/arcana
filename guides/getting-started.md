@@ -215,6 +215,34 @@ true
 |--------|---------|-------------|
 | `:layout` | `true` | Preserve original text layout |
 
+### Without System Packages (undoc)
+
+[`undoc`](https://github.com/eduardperreca/undoc) is a third-party library that reads PDF, Word, PowerPoint, Excel and EPUB files in pure Elixir and returns Markdown. It ships a parser for Arcana:
+
+```elixir
+# mix.exs
+def deps do
+  [
+    {:arcana, "~> 4.0"},
+    {:undoc, "~> 0.2"}
+  ]
+end
+```
+
+```elixir
+# config/config.exs
+config :arcana,
+  pdf_parser: Undoc.Arcana,
+  file_parsers: %{
+    ".docx" => Undoc.Arcana,
+    ".pptx" => Undoc.Arcana,
+    ".xlsx" => Undoc.Arcana,
+    ".epub" => Undoc.Arcana
+  }
+```
+
+It accepts binary content, so `Arcana.ingest_binary/2` works for these formats too: its `:filename` option picks the parser. Pages are reported for PDFs and slides. It has no OCR and doesn't open encrypted PDFs.
+
 ### Custom PDF Parsers
 
 For alternative PDF parsing (e.g., Apache PDFBox, pdf2htmlex, cloud APIs), implement the `Arcana.FileParser.PDF` behaviour:
