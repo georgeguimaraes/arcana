@@ -221,8 +221,15 @@ true
 
 ```elixir
 # mix.exs
-{:undoc, "~> 0.2"}
+def deps do
+  [
+    {:arcana, "~> 4.0"},
+    {:undoc, "~> 0.2"}
+  ]
+end
+```
 
+```elixir
 # config/config.exs
 config :arcana,
   pdf_parser: Undoc.Arcana,
