@@ -229,11 +229,12 @@ config :arcana,
   file_parsers: %{
     ".docx" => Undoc.Arcana,
     ".pptx" => Undoc.Arcana,
-    ".xlsx" => Undoc.Arcana
+    ".xlsx" => Undoc.Arcana,
+    ".epub" => Undoc.Arcana
   }
 ```
 
-It accepts binary content, so `Arcana.ingest_binary/2` works for these formats, and it reports pages for PDFs and slides. It has no OCR and doesn't open encrypted PDFs.
+It accepts binary content, so `Arcana.ingest_binary/2` works for these formats too: its `:filename` option picks the parser. Pages are reported for PDFs and slides. It has no OCR and doesn't open encrypted PDFs.
 
 ### Custom PDF Parsers
 
